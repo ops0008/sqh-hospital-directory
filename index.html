@@ -1558,6 +1558,193 @@
       gap: 0.35rem;
     }
 
+    /* ==========================================================================
+       تبويب إحصائيات الزوار: بطاقات المؤشرات + الرسم البياني + الجداول
+       ========================================================================== */
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background-color: var(--teal);
+    }
+
+    .kpi-card.gold::before { background-color: var(--gold); }
+    .kpi-card.navy::before { background-color: #1D4ED8; }
+    .kpi-card.crimson::before { background-color: #9D174D; }
+
+    .kpi-label {
+      font-family: var(--font-ui);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: 'Readex Pro', 'Cairo', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-ui);
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .chart-switch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.2rem;
+    }
+
+    .chart-switch-btn {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.6rem;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chart-switch-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .chart-switch-btn.active {
+      background-color: var(--gold);
+      color: #0B1B3D;
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.65rem 0.4rem;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-width: 520px;
+      height: 230px;
+      display: block;
+    }
+
+    .analytics-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .analytics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      text-align: start;
+    }
+
+    .analytics-table th {
+      background-color: var(--surface-alt);
+      color: var(--heading);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .analytics-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .analytics-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .analytics-table tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .analytics-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .mini-bar-track {
+      width: 100%;
+      min-width: 68px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--border);
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+
+    @media (max-width: 640px) {
+      .stats-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .small-modal {
       background-color: var(--surface);
       width: 100%;
@@ -2056,6 +2243,10 @@
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-i18n="tabSettings">الهوية والإعدادات</span>
         </button>
+        <button type="button" class="admin-tab" data-tab="analytics">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V8M17 16v-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="tabAnalytics">إحصائيات الزوار</span>
+        </button>
         <button type="button" class="admin-tab" data-tab="publish">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-i18n="tabPublish">النشر والنسخ الاحتياطي</span>
@@ -2407,6 +2598,133 @@
           </div>
         </div>
 
+        <!-- تبويب 5: إحصائيات الزوار (رسم بياني + جدول تفصيلي) -->
+        <div id="tab-analytics" class="admin-panel">
+          <!-- مؤشرات الأداء السريعة (KPI) -->
+          <div class="stats-kpi-grid">
+            <div class="kpi-card gold">
+              <span class="kpi-label" data-i18n="kpiTotalVisits">إجمالي الزيارات</span>
+              <span id="kpiTotalVisitsVal" class="kpi-value">0</span>
+              <span id="kpiSourceLabel" class="kpi-sub">سجل محلي فوري</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiTodayVisits">زيارات اليوم</span>
+              <span id="kpiTodayVisitsVal" class="kpi-value">0</span>
+              <span id="kpiTodayDate" class="kpi-sub">—</span>
+            </div>
+            <div class="kpi-card navy">
+              <span class="kpi-label" data-i18n="kpiSearches">عمليات البحث</span>
+              <span id="kpiSearchesVal" class="kpi-value">0</span>
+              <span class="kpi-sub" data-i18n="kpiSearchesSub">عبارات بحث الزوار</span>
+            </div>
+            <div class="kpi-card crimson">
+              <span class="kpi-label" data-i18n="kpiClicks">نقرات التخصصات والطوابق</span>
+              <span id="kpiClicksVal" class="kpi-value">0</span>
+              <span class="kpi-sub" data-i18n="kpiClicksSub">تفاعل الأيقونات والفلاتر</span>
+            </div>
+          </div>
+
+          <!-- بطاقة الرسم البياني التفاعلي -->
+          <div class="admin-card">
+            <div class="chart-toolbar">
+              <div>
+                <div class="admin-card-title" style="margin-bottom:0.15rem;" data-i18n="chartTitle">الرسم البياني لزوار الموقع</div>
+                <div class="form-hint" data-i18n="chartSubtitle">توزيع الزيارات اليومية وعمليات البحث خلال الفترة المحددة</div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+                <div class="chart-switch-group" role="group" aria-label="Chart range">
+                  <button type="button" class="chart-switch-btn active" data-range="7">7D</button>
+                  <button type="button" class="chart-switch-btn" data-range="14">14D</button>
+                  <button type="button" class="chart-switch-btn" data-range="30">30D</button>
+                </div>
+                <div class="chart-switch-group" role="group" aria-label="Chart type">
+                  <button type="button" class="chart-switch-btn active" data-chart-type="bar" data-i18n="chartBar">أعمدة</button>
+                  <button type="button" class="chart-switch-btn" data-chart-type="line" data-i18n="chartLine">خطي</button>
+                </div>
+              </div>
+            </div>
+            <div id="visitorChartContainer" class="chart-box"></div>
+          </div>
+
+          <!-- الجدول اليومي التفصيلي للزوار -->
+          <div class="admin-card">
+            <div class="admin-card-title">
+              <span data-i18n="dailyTableTitle">جدول إحصائيات الزوار اليومي</span>
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                <button id="exportStatsCsvBtn" type="button" class="btn btn-outline btn-sm" data-i18n="exportCsvBtn">تصدير Excel (CSV)</button>
+                <button id="resetStatsBtn" type="button" class="btn btn-danger btn-sm" data-i18n="resetStatsBtn">تصفير الإحصائيات</button>
+              </div>
+            </div>
+            <div class="analytics-table-wrap">
+              <table class="analytics-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colDate">التاريخ</th>
+                    <th data-i18n="colVisits">الزيارات</th>
+                    <th data-i18n="colSearches">البحث</th>
+                    <th data-i18n="colClicks">نقرات الفلاتر</th>
+                    <th data-i18n="colDevices">جوال / حاسوب</th>
+                    <th data-i18n="colLangs">عربي / إنجليزي</th>
+                  </tr>
+                </thead>
+                <tbody id="dailyStatsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- جداول أكثر التخصصات وعبارات البحث طلباً -->
+          <div class="analytics-two-col">
+            <div class="admin-card" style="margin-bottom:0;">
+              <div class="admin-card-title" data-i18n="topFiltersTitle">أكثر التخصصات والطوابق طلباً</div>
+              <div class="analytics-table-wrap">
+                <table class="analytics-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="colItem">التخصص / الطابق</th>
+                      <th data-i18n="colCount">العدد</th>
+                      <th data-i18n="colShare">النسبة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topFiltersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-card" style="margin-bottom:0;">
+              <div class="admin-card-title" data-i18n="topSearchesTitle">أكثر عبارات البحث</div>
+              <div class="analytics-table-wrap">
+                <table class="analytics-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="colQuery">عبارة البحث</th>
+                      <th data-i18n="colCount">العدد</th>
+                      <th data-i18n="colShare">النسبة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topSearchesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ربط اختياري لجمع زيارات جميع الأجهزة عبر Google Sheets / Apps Script -->
+          <div class="admin-card" style="margin-top:1rem;">
+            <div class="admin-card-title">
+              <span data-i18n="cloudStatsTitle">جمع إحصائيات جميع الزوار عالمياً (ربط Google Sheets اختياري)</span>
+              <span id="cloudStatsBadge" class="publish-badge">محلي حالياً</span>
+            </div>
+            <p class="form-hint" style="margin:0 0 0.75rem; line-height:1.55;" data-i18n="cloudStatsHint">
+              لأن الموقع ثابت على GitHub Pages، تُعرض أعلاه إحصائيات هذا الجهاز فوراً. لجمع زيارات جميع الهواتف والأجهزة عالمياً في نفس الرسم البياني والجدول مجاناً عبر Google Sheets، انسخ سكربت Google Apps Script الجاهز وانشره كـ Web App ثم الصق رابطه هنا وانشر التحديث على GitHub.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+              <input id="analyticsEndpointInput" type="url" dir="ltr" class="form-control" style="flex:1 1 260px;" placeholder="https://script.google.com/macros/s/.../exec">
+              <button id="saveAnalyticsEndpointBtn" type="button" class="btn btn-teal btn-sm" data-i18n="saveEndpointBtn">حفظ الرابط</button>
+              <button id="refreshCloudStatsBtn" type="button" class="btn btn-outline btn-sm" data-i18n="refreshStatsBtn">تحديث الآن</button>
+              <button id="copyAppsScriptBtn" type="button" class="btn btn-outline btn-sm" data-i18n="copyScriptBtn">نسخ كود Google Sheets</button>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div class="admin-footer">
@@ -2725,7 +3043,38 @@
           quickPublishBtn: "نشر للجميع على GitHub",
           ghAutoSyncLabel: "نشر تلقائي للجميع على GitHub فور كل تعديل أو إضافة",
           ghConnected: "مربوط وجاهز للنشر",
-          ghNotConnected: "غير مربوط بعد"
+          ghNotConnected: "غير مربوط بعد",
+          tabAnalytics: "إحصائيات الزوار",
+          kpiTotalVisits: "إجمالي الزيارات",
+          kpiTodayVisits: "زيارات اليوم",
+          kpiSearches: "عمليات البحث",
+          kpiSearchesSub: "عبارات بحث الزوار",
+          kpiClicks: "نقرات التخصصات والطوابق",
+          kpiClicksSub: "تفاعل الأيقونات والفلاتر",
+          chartTitle: "الرسم البياني لزوار الموقع",
+          chartSubtitle: "توزيع الزيارات اليومية وعمليات البحث خلال الفترة المحددة",
+          chartBar: "أعمدة",
+          chartLine: "خطي",
+          dailyTableTitle: "جدول إحصائيات الزوار اليومي",
+          exportCsvBtn: "تصدير Excel (CSV)",
+          resetStatsBtn: "تصفير الإحصائيات",
+          colDate: "التاريخ",
+          colVisits: "الزيارات",
+          colSearches: "البحث",
+          colClicks: "نقرات الفلاتر",
+          colDevices: "جوال / حاسوب",
+          colLangs: "عربي / إنجليزي",
+          topFiltersTitle: "أكثر التخصصات والطوابق طلباً",
+          topSearchesTitle: "أكثر عبارات البحث",
+          colItem: "التخصص / الطابق",
+          colQuery: "عبارة البحث",
+          colCount: "العدد",
+          colShare: "النسبة",
+          cloudStatsTitle: "جمع إحصائيات جميع الزوار عالمياً (ربط Google Sheets اختياري)",
+          cloudStatsHint: "لأن الموقع ثابت على GitHub Pages، تُعرض أعلاه إحصائيات هذا الجهاز فوراً. لجمع زيارات جميع الهواتف والأجهزة عالمياً في نفس الرسم البياني والجدول مجاناً عبر Google Sheets، انسخ سكربت Google Apps Script الجاهز وانشره كـ Web App ثم الصق رابطه هنا وانشر التحديث على GitHub.",
+          saveEndpointBtn: "حفظ الرابط",
+          refreshStatsBtn: "تحديث الآن",
+          copyScriptBtn: "نسخ كود Google Sheets"
         },
         en: {
           searchPlaceholder: "Search departments (Radiology, ICU, VIP...)",
@@ -2748,6 +3097,7 @@
           tabDepts: "Departments",
           tabFloors: "Floors",
           tabSettings: "Identity & Settings",
+          tabAnalytics: "Visitor Stats",
           tabPublish: "Publish & Backup",
           filterFloorLabel: "Show floor:",
           allFloorsOpt: "All Floors",
@@ -2848,7 +3198,37 @@
           quickPublishBtn: "Publish Live to GitHub",
           ghAutoSyncLabel: "Auto-publish live to GitHub on every edit",
           ghConnected: "Connected & Ready",
-          ghNotConnected: "Not Connected Yet"
+          ghNotConnected: "Not Connected Yet",
+          kpiTotalVisits: "Total Visits",
+          kpiTodayVisits: "Today's Visits",
+          kpiSearches: "Search Queries",
+          kpiSearchesSub: "Visitor search terms",
+          kpiClicks: "Filter & Icon Clicks",
+          kpiClicksSub: "Floor & specialty interactions",
+          chartTitle: "Website Visitors Chart",
+          chartSubtitle: "Daily visits & search activity over the selected period",
+          chartBar: "Bars",
+          chartLine: "Line",
+          dailyTableTitle: "Daily Visitor Statistics Table",
+          exportCsvBtn: "Export Excel (CSV)",
+          resetStatsBtn: "Reset Stats",
+          colDate: "Date",
+          colVisits: "Visits",
+          colSearches: "Searches",
+          colClicks: "Filter Clicks",
+          colDevices: "Mobile / Desktop",
+          colLangs: "AR / EN",
+          topFiltersTitle: "Top Requested Specialties & Floors",
+          topSearchesTitle: "Top Search Queries",
+          colItem: "Specialty / Floor",
+          colQuery: "Search Term",
+          colCount: "Count",
+          colShare: "Share",
+          cloudStatsTitle: "Global Multi-Device Stats (Optional Google Sheets Sync)",
+          cloudStatsHint: "Because GitHub Pages is static, local stats on this device are shown above immediately. To aggregate visits from all phones & devices worldwide for free via Google Sheets, copy the ready Google Apps Script, deploy it as a Web App, paste its URL here, and publish to GitHub.",
+          saveEndpointBtn: "Save URL",
+          refreshStatsBtn: "Refresh Now",
+          copyScriptBtn: "Copy Google Sheets Code"
         }
       };
 
@@ -3398,6 +3778,9 @@
           btn.addEventListener("click", () => {
             currentFilter = btn.dataset.filter;
             currentCategory = null;
+            if (currentFilter !== "all" && typeof recordAnalyticsFilter === "function") {
+              recordAnalyticsFilter(btn.title || currentFilter);
+            }
             renderFilterPills();
             renderFloors();
           });
@@ -3408,7 +3791,12 @@
             btn.addEventListener("click", () => {
               const specId = btn.dataset.specialty;
               currentCategory = currentCategory === specId ? null : specId;
-              if (currentCategory) currentFilter = "all";
+              if (currentCategory) {
+                currentFilter = "all";
+                if (typeof recordAnalyticsFilter === "function") {
+                  recordAnalyticsFilter(btn.title || specId);
+                }
+              }
               renderFilterPills();
               renderFloors();
             });
@@ -3596,6 +3984,7 @@
         }
       }
 
+      let searchAnalyticsTimer = null;
       searchInput.addEventListener("input", (e) => {
         searchQuery = e.target.value;
         clearSearchBtn.classList.toggle("hidden", !searchQuery);
@@ -3606,6 +3995,11 @@
           renderFilterPills();
         }
         renderFloors();
+        clearTimeout(searchAnalyticsTimer);
+        const trimmedQ = searchQuery.trim();
+        if (trimmedQ.length >= 2 && typeof recordAnalyticsSearch === "function") {
+          searchAnalyticsTimer = setTimeout(() => recordAnalyticsSearch(trimmedQ), 900);
+        }
       });
 
       clearSearchBtn.addEventListener("click", () => {
@@ -4624,6 +5018,469 @@
       if (publishToGhBtn) publishToGhBtn.addEventListener("click", () => publishToGitHub(false));
       if (quickPublishGhBtn) quickPublishGhBtn.addEventListener("click", () => publishToGitHub(false));
 
+      // ========================================================================
+      // محرك إحصائيات الزوار (تتبع حقيقي + رسم بياني SVG + جداول + تصدير CSV)
+      // ========================================================================
+      const ANALYTICS_KEY = "sqh_analytics_v1";
+      let analyticsRangeDays = 7;
+      let analyticsChartType = "bar";
+      let cloudAnalyticsData = null;
+
+      function getLocalDateKey(offsetDays) {
+        const d = new Date();
+        if (offsetDays) d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function loadLocalAnalytics() {
+        try {
+          const raw = localStorage.getItem(ANALYTICS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.daily && typeof parsed.daily === "object") {
+              return {
+                daily: parsed.daily || {},
+                topFilters: parsed.topFilters || {},
+                topSearches: parsed.topSearches || {}
+              };
+            }
+          }
+        } catch (e) {}
+        return { daily: {}, topFilters: {}, topSearches: {} };
+      }
+
+      function saveLocalAnalytics(store) {
+        try {
+          localStorage.setItem(ANALYTICS_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function ensureDayBucket(store, dateKey) {
+        if (!store.daily[dateKey]) {
+          store.daily[dateKey] = { visits: 0, searches: 0, clicks: 0, mobile: 0, desktop: 0, ar: 0, en: 0 };
+        }
+        return store.daily[dateKey];
+      }
+
+      function sendCloudEvent(eventType, detail) {
+        const endpoint = state && state.meta && state.meta.analyticsEndpoint ? state.meta.analyticsEndpoint.trim() : "";
+        if (!endpoint || window.location.protocol === "file:") return;
+        const payload = {
+          date: getLocalDateKey(0),
+          type: eventType,
+          detail: detail || "",
+          device: (window.innerWidth <= 768 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) ? "mobile" : "desktop",
+          lang: currentLang
+        };
+        try {
+          fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      function recordAnalyticsVisit() {
+        const store = loadLocalAnalytics();
+        const today = getLocalDateKey(0);
+        const bucket = ensureDayBucket(store, today);
+        const isMobile = window.innerWidth <= 768 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+        bucket.visits += 1;
+        if (isMobile) bucket.mobile += 1;
+        else bucket.desktop += 1;
+        if (currentLang === "en") bucket.en += 1;
+        else bucket.ar += 1;
+        saveLocalAnalytics(store);
+        sendCloudEvent("visit", "");
+      }
+
+      function recordAnalyticsSearch(term) {
+        const clean = String(term || "").trim().slice(0, 60);
+        if (!clean) return;
+        const store = loadLocalAnalytics();
+        const bucket = ensureDayBucket(store, getLocalDateKey(0));
+        bucket.searches += 1;
+        store.topSearches[clean] = (store.topSearches[clean] || 0) + 1;
+        saveLocalAnalytics(store);
+        sendCloudEvent("search", clean);
+      }
+
+      function recordAnalyticsFilter(label) {
+        const clean = String(label || "").trim().slice(0, 50);
+        if (!clean) return;
+        const store = loadLocalAnalytics();
+        const bucket = ensureDayBucket(store, getLocalDateKey(0));
+        bucket.clicks += 1;
+        store.topFilters[clean] = (store.topFilters[clean] || 0) + 1;
+        saveLocalAnalytics(store);
+        sendCloudEvent("click", clean);
+      }
+
+      async function fetchCloudAnalytics() {
+        const endpoint = state && state.meta && state.meta.analyticsEndpoint ? state.meta.analyticsEndpoint.trim() : "";
+        if (!endpoint) {
+          cloudAnalyticsData = null;
+          return false;
+        }
+        try {
+          const sep = endpoint.includes("?") ? "&" : "?";
+          const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.daily) {
+            cloudAnalyticsData = {
+              daily: data.daily || {},
+              topFilters: data.topFilters || {},
+              topSearches: data.topSearches || {}
+            };
+            return true;
+          }
+        } catch (e) {
+          cloudAnalyticsData = null;
+        }
+        return false;
+      }
+
+      function getActiveAnalyticsStore() {
+        return cloudAnalyticsData || loadLocalAnalytics();
+      }
+
+      function renderVisitorChart(store) {
+        const container = document.getElementById("visitorChartContainer");
+        if (!container) return;
+
+        const days = [];
+        for (let i = analyticsRangeDays - 1; i >= 0; i--) {
+          const key = getLocalDateKey(-i);
+          const b = (store.daily && store.daily[key]) || { visits: 0, searches: 0, clicks: 0 };
+          days.push({
+            key,
+            shortLabel: key.slice(5).replace("-", "/"),
+            visits: Number(b.visits || 0),
+            searches: Number(b.searches || 0)
+          });
+        }
+
+        const maxVal = Math.max(4, ...days.map((d) => Math.max(d.visits, d.searches)));
+        const niceMax = Math.ceil(maxVal / 4) * 4;
+        const W = Math.max(580, analyticsRangeDays * 42);
+        const H = 225;
+        const padL = 40;
+        const padR = 18;
+        const padT = 26;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const stepX = plotW / days.length;
+
+        const gridLines = [];
+        for (let g = 0; g <= 4; g++) {
+          const val = Math.round((niceMax / 4) * g);
+          const y = padT + plotH - (plotH * g) / 4;
+          gridLines.push(`
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="${g === 0 ? "" : "3 3"}" stroke-width="1"/>
+            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" font-family="Readex Pro, sans-serif">${val}</text>
+          `);
+        }
+
+        let seriesSvg = "";
+        if (analyticsChartType === "bar") {
+          const barW = Math.min(28, Math.max(8, stepX * 0.48));
+          seriesSvg = days.map((d, i) => {
+            const cx = padL + stepX * i + stepX / 2;
+            const hV = (d.visits / niceMax) * plotH;
+            const yV = padT + plotH - hV;
+            const hS = (d.searches / niceMax) * plotH;
+            const yS = padT + plotH - hS;
+            const subW = Math.max(5, barW * 0.56);
+            const showLabel = analyticsRangeDays <= 14 || i % 2 === 0 || i === days.length - 1;
+            return `
+              <g>
+                <title>${escapeHtml(d.key)} — ${t("colVisits")}: ${d.visits} | ${t("colSearches")}: ${d.searches}</title>
+                <rect x="${(cx - subW - 1).toFixed(1)}" y="${yV.toFixed(1)}" width="${subW.toFixed(1)}" height="${Math.max(1.5, hV).toFixed(1)}" rx="3" fill="url(#visitBarGrad)"/>
+                <rect x="${(cx + 1).toFixed(1)}" y="${yS.toFixed(1)}" width="${(subW * 0.75).toFixed(1)}" height="${Math.max(0, hS).toFixed(1)}" rx="3" fill="var(--gold)" opacity="0.9"/>
+                ${d.visits > 0 ? `<text x="${(cx - subW / 2 - 1).toFixed(1)}" y="${Math.max(12, yV - 5).toFixed(1)}" text-anchor="middle" fill="var(--heading)" font-size="10" font-weight="700" font-family="Readex Pro, sans-serif">${d.visits}</text>` : ""}
+                ${showLabel ? `<text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="Readex Pro, sans-serif">${d.shortLabel}</text>` : ""}
+              </g>
+            `;
+          }).join("");
+        } else {
+          const ptsV = days.map((d, i) => {
+            const x = padL + stepX * i + stepX / 2;
+            const y = padT + plotH - (d.visits / niceMax) * plotH;
+            return { x, y, d, i };
+          });
+          const ptsS = days.map((d, i) => {
+            const x = padL + stepX * i + stepX / 2;
+            const y = padT + plotH - (d.searches / niceMax) * plotH;
+            return { x, y, d, i };
+          });
+          const polyV = ptsV.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+          const polyS = ptsS.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+          const areaPath = `M ${ptsV[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ` +
+            ptsV.map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ") +
+            ` L ${ptsV[ptsV.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+          seriesSvg = `
+            <path d="${areaPath}" fill="url(#visitAreaGrad)"/>
+            <polyline fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${polyV}"/>
+            <polyline fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round" points="${polyS}"/>
+            ${ptsV.map((p) => {
+              const showLabel = analyticsRangeDays <= 14 || p.i % 2 === 0 || p.i === days.length - 1;
+              return `
+                <g>
+                  <title>${escapeHtml(p.d.key)} — ${t("colVisits")}: ${p.d.visits} | ${t("colSearches")}: ${p.d.searches}</title>
+                  <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="2.4"/>
+                  ${p.d.visits > 0 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(12, p.y - 8).toFixed(1)}" text-anchor="middle" fill="var(--heading)" font-size="10" font-weight="700" font-family="Readex Pro, sans-serif">${p.d.visits}</text>` : ""}
+                  ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="Readex Pro, sans-serif">${p.d.shortLabel}</text>` : ""}
+                </g>
+              `;
+            }).join("")}
+          `;
+        }
+
+        const legendVisits = t("colVisits");
+        const legendSearches = t("colSearches");
+
+        container.innerHTML = `
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeHtml(t("chartTitle"))}">
+            <defs>
+              <linearGradient id="visitBarGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F766E"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+              <linearGradient id="visitAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F766E" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#0F766E" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            ${gridLines.join("")}
+            ${seriesSvg}
+          </svg>
+          <div style="display:flex; justify-content:center; gap:1.25rem; margin-top:0.35rem; font-family:var(--font-ui); font-size:0.74rem; color:var(--muted);">
+            <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+              <span style="width:10px; height:10px; border-radius:3px; background:linear-gradient(135deg,#0F766E,#1D4ED8);"></span>
+              <span>${escapeHtml(legendVisits)}</span>
+            </span>
+            <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+              <span style="width:10px; height:10px; border-radius:3px; background:var(--gold);"></span>
+              <span>${escapeHtml(legendSearches)}</span>
+            </span>
+          </div>
+        `;
+      }
+
+      function renderRankingTable(tbodyId, mapObj, emptyText) {
+        const tbody = document.getElementById(tbodyId);
+        if (!tbody) return;
+        const entries = Object.entries(mapObj || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        if (entries.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:1rem;">${escapeHtml(emptyText)}</td></tr>`;
+          return;
+        }
+        const total = entries.reduce((s, [, c]) => s + c, 0) || 1;
+        const maxC = entries[0][1] || 1;
+        tbody.innerHTML = entries.map(([label, count]) => {
+          const pct = Math.round((count / total) * 100);
+          const barW = Math.max(8, Math.round((count / maxC) * 100));
+          return `
+            <tr>
+              <td style="font-weight:600;">${escapeHtml(label)}</td>
+              <td style="font-family:'Readex Pro',sans-serif; font-weight:700;">${count}</td>
+              <td>
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${barW}%;"></div></div>
+                  <span style="font-size:0.72rem; color:var(--muted); min-width:30px;">${pct}%</span>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderAnalyticsDashboard() {
+        const store = getActiveAnalyticsStore();
+        const today = getLocalDateKey(0);
+        const dailyKeys = Object.keys(store.daily || {}).sort().reverse();
+
+        let totalVisits = 0;
+        let totalSearches = 0;
+        let totalClicks = 0;
+        dailyKeys.forEach((k) => {
+          const row = store.daily[k] || {};
+          totalVisits += Number(row.visits || 0);
+          totalSearches += Number(row.searches || 0);
+          totalClicks += Number(row.clicks || 0);
+        });
+        const todayRow = (store.daily && store.daily[today]) || { visits: 0 };
+
+        const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+        setEl("kpiTotalVisitsVal", totalVisits);
+        setEl("kpiTodayVisitsVal", todayRow.visits || 0);
+        setEl("kpiTodayDate", today);
+        setEl("kpiSearchesVal", totalSearches);
+        setEl("kpiClicksVal", totalClicks);
+
+        const isCloud = Boolean(cloudAnalyticsData);
+        setEl("kpiSourceLabel", isCloud
+          ? (currentLang === "en" ? "Live Global Cloud Stats" : "إحصائيات عالمية موحدة")
+          : (currentLang === "en" ? "This Device (Instant)" : "سجل هذا الجهاز فوري"));
+
+        const cloudBadge = document.getElementById("cloudStatsBadge");
+        const epInput = document.getElementById("analyticsEndpointInput");
+        const savedEp = (state.meta && state.meta.analyticsEndpoint) || "";
+        if (epInput && document.activeElement !== epInput) epInput.value = savedEp;
+        if (cloudBadge) {
+          cloudBadge.textContent = savedEp
+            ? (isCloud ? (currentLang === "en" ? "Connected (Global)" : "متصل (عالمي)") : (currentLang === "en" ? "URL Saved" : "تم حفظ الرابط"))
+            : (currentLang === "en" ? "Local Only" : "محلي حالياً");
+        }
+
+        renderVisitorChart(store);
+
+        const dailyTbody = document.getElementById("dailyStatsTableBody");
+        if (dailyTbody) {
+          if (dailyKeys.length === 0) {
+            dailyTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:1rem;">${escapeHtml(currentLang === "en" ? "No visitor data recorded yet." : "لا توجد زيارات مسجلة بعد.")}</td></tr>`;
+          } else {
+            dailyTbody.innerHTML = dailyKeys.slice(0, 30).map((dateKey) => {
+              const r = store.daily[dateKey] || {};
+              return `
+                <tr>
+                  <td dir="ltr" style="font-family:'Readex Pro',sans-serif; font-weight:700;">${escapeHtml(dateKey)}</td>
+                  <td style="font-family:'Readex Pro',sans-serif; font-weight:800; color:var(--teal);">${r.visits || 0}</td>
+                  <td style="font-family:'Readex Pro',sans-serif;">${r.searches || 0}</td>
+                  <td style="font-family:'Readex Pro',sans-serif;">${r.clicks || 0}</td>
+                  <td dir="ltr" style="font-size:0.76rem;">${r.mobile || 0} / ${r.desktop || 0}</td>
+                  <td dir="ltr" style="font-size:0.76rem;">${r.ar || 0} / ${r.en || 0}</td>
+                </tr>
+              `;
+            }).join("");
+          }
+        }
+
+        renderRankingTable(
+          "topFiltersTableBody",
+          store.topFilters,
+          currentLang === "en" ? "No filter clicks recorded yet." : "لا توجد نقرات فلاتر مسجلة بعد."
+        );
+        renderRankingTable(
+          "topSearchesTableBody",
+          store.topSearches,
+          currentLang === "en" ? "No searches recorded yet." : "لا توجد عبارات بحث مسجلة بعد."
+        );
+      }
+
+      // أزرار التحكم بالرسم البياني والجدول
+      document.querySelectorAll("[data-range]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          analyticsRangeDays = parseInt(btn.dataset.range, 10) || 7;
+          document.querySelectorAll("[data-range]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAnalyticsDashboard();
+        });
+      });
+
+      document.querySelectorAll("[data-chart-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          analyticsChartType = btn.dataset.chartType === "line" ? "line" : "bar";
+          document.querySelectorAll("[data-chart-type]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAnalyticsDashboard();
+        });
+      });
+
+      const exportStatsCsvBtn = document.getElementById("exportStatsCsvBtn");
+      if (exportStatsCsvBtn) {
+        exportStatsCsvBtn.addEventListener("click", () => {
+          const store = getActiveAnalyticsStore();
+          const rows = [["Date", "Visits", "Searches", "FilterClicks", "Mobile", "Desktop", "Arabic", "English"]];
+          Object.keys(store.daily || {}).sort().reverse().forEach((k) => {
+            const r = store.daily[k] || {};
+            rows.push([k, r.visits || 0, r.searches || 0, r.clicks || 0, r.mobile || 0, r.desktop || 0, r.ar || 0, r.en || 0]);
+          });
+          const csv = "\uFEFF" + rows.map((r) => r.join(",")).join("\n");
+          triggerDownload("hospital-visitor-stats.csv", csv, "text/csv;charset=utf-8");
+          showToast(currentLang === "en" ? "Visitor statistics exported as CSV." : "تم تصدير جدول الإحصائيات بصيغة CSV (Excel).", "success");
+        });
+      }
+
+      const resetStatsBtn = document.getElementById("resetStatsBtn");
+      if (resetStatsBtn) {
+        resetStatsBtn.addEventListener("click", () => {
+          openConfirm(
+            currentLang === "en" ? "Reset Visitor Statistics" : "تصفير إحصائيات الزوار",
+            currentLang === "en" ? "Clear all locally recorded visitor stats on this device?" : "هل تريد مسح جميع إحصائيات الزوار المسجلة محلياً على هذا الجهاز؟",
+            () => {
+              try { localStorage.removeItem(ANALYTICS_KEY); } catch (e) {}
+              renderAnalyticsDashboard();
+              showToast(currentLang === "en" ? "Local stats cleared." : "تم تصفير الإحصائيات المحلية.");
+            }
+          );
+        });
+      }
+
+      const saveAnalyticsEndpointBtn = document.getElementById("saveAnalyticsEndpointBtn");
+      const refreshCloudStatsBtn = document.getElementById("refreshCloudStatsBtn");
+      const copyAppsScriptBtn = document.getElementById("copyAppsScriptBtn");
+      const analyticsEndpointInput = document.getElementById("analyticsEndpointInput");
+
+      if (saveAnalyticsEndpointBtn && analyticsEndpointInput) {
+        saveAnalyticsEndpointBtn.addEventListener("click", async () => {
+          state.meta.analyticsEndpoint = analyticsEndpointInput.value.trim();
+          saveState();
+          await fetchCloudAnalytics();
+          renderAnalyticsDashboard();
+          showToast(currentLang === "en" ? "Analytics endpoint saved. Remember to publish to GitHub so all visitors report to it." : "تم حفظ رابط الإحصائيات. اضغط «نشر للجميع على GitHub» ليبدأ تسجيل زيارات جميع المستخدمين عليه.", "success");
+        });
+      }
+
+      if (refreshCloudStatsBtn) {
+        refreshCloudStatsBtn.addEventListener("click", async () => {
+          const ok = await fetchCloudAnalytics();
+          renderAnalyticsDashboard();
+          showToast(ok
+            ? (currentLang === "en" ? "Global stats refreshed." : "تم تحديث الإحصائيات العالمية.")
+            : (currentLang === "en" ? "Showing local stats (configure Google Sheets URL for global sync)." : "عرض الإحصائيات المحلية (أضف رابط Google Sheets للمزامنة العالمية)."));
+        });
+      }
+
+      if (copyAppsScriptBtn) {
+        copyAppsScriptBtn.addEventListener("click", () => {
+          const scriptTemplate = `// الصق هذا الكود في Google Sheets -> Extensions -> Apps Script ثم Deploy as Web App (Anyone)
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) sheet.appendRow(["date","type","detail","device","lang","ts"]);
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([d.date, d.type, d.detail || "", d.device || "desktop", d.lang || "ar", new Date()]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var vals = sheet.getDataRange().getValues();
+  var daily = {}, topFilters = {}, topSearches = {};
+  for (var i = 1; i < vals.length; i++) {
+    var dt = String(vals[i][0]).slice(0,10), tp = vals[i][1], det = vals[i][2], dev = vals[i][3], lg = vals[i][4];
+    if (!daily[dt]) daily[dt] = {visits:0,searches:0,clicks:0,mobile:0,desktop:0,ar:0,en:0};
+    if (tp === "visit") { daily[dt].visits++; if (dev==="mobile") daily[dt].mobile++; else daily[dt].desktop++; if (lg==="en") daily[dt].en++; else daily[dt].ar++; }
+    if (tp === "search") { daily[dt].searches++; if (det) topSearches[det] = (topSearches[det]||0)+1; }
+    if (tp === "click") { daily[dt].clicks++; if (det) topFilters[det] = (topFilters[det]||0)+1; }
+  }
+  return ContentService.createTextOutput(JSON.stringify({daily:daily,topFilters:topFilters,topSearches:topSearches})).setMimeType(ContentService.MimeType.JSON);
+}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(scriptTemplate).then(() => {
+              showToast(currentLang === "en" ? "Google Apps Script copied to clipboard!" : "تم نسخ كود Google Apps Script بنجاح!", "success");
+            }).catch(() => {
+              showToast(currentLang === "en" ? "Unable to copy automatically." : "تعذر النسخ التلقائي.", "error");
+            });
+          }
+        });
+      }
+
       function renderAdminAll() {
         const totalDepts = state.floors.reduce((s, f) => s + (f.departments ? f.departments.length : 0), 0);
         adminSummaryText.textContent = `${formatFloorCount(state.floors.length)} • ${formatDeptCount(totalDepts, true)} — ${t("adminSummarySuffix")}`;
@@ -4632,9 +5489,14 @@
         renderAdminFloorList();
         renderSettingsForm();
         renderGitHubSyncUI();
+        renderAnalyticsDashboard();
+        if (state.meta && state.meta.analyticsEndpoint) {
+          fetchCloudAnalytics().then((ok) => { if (ok) renderAnalyticsDashboard(); });
+        }
       }
 
       renderAll();
+      recordAnalyticsVisit();
       loadRemoteLiveData();
     })();
   </script>
