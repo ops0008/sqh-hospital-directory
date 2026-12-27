@@ -1,0 +1,320 @@
+{
+  "bakedAt": 1766855000000,
+  "github": {
+    "owner": "ops0008",
+    "repo": "sqh-hospital-directory",
+    "branch": "main",
+    "path": "data.json"
+  },
+  "meta": {
+    "title": "دليل أقسام مستشفى السلطان قابوس الجديد",
+    "titleEn": "New Sultan Qaboos Hospital Directory",
+    "subtitle": "التوزيع المكاني المحدّث للأقسام والخدمات الطبية عبر الطوابق",
+    "subtitleEn": "Updated Spatial Directory of Medical Departments & Units Across Floors",
+    "footerTitle": "مستشفى السلطان قابوس الجديد — دليل الإرشاد المكاني",
+    "footerTitleEn": "New Sultan Qaboos Hospital — Spatial Wayfinding Directory",
+    "updatedLabel": "",
+    "sigName": "Aman_zaed",
+    "sigNameEn": "Aman_zaed",
+    "sigRole": "خبير تقنية اتصالات ومعلومات",
+    "sigRoleEn": "ICT & Telecommunications Expert",
+    "sigEmail": "a.z.j0008@gmail.com",
+    "pinHash": "h_b9856b7d"
+  },
+  "floors": [
+    {
+      "id": "5",
+      "code": "5",
+      "label": "الطابق الخامس",
+      "labelEn": "5th Floor",
+      "title": "الباطنية والجراحة وكبار الشخصيات",
+      "titleEn": "Internal Medicine, Surgery & VIP",
+      "subtitle": "أجنحة الباطنية رجال، جناح الجراحة رجال 2، وجناح كبار الشخصيات",
+      "subtitleEn": "Male Internal Medicine Wards, Male Surgery Ward 2, and VIP Suite",
+      "color": "#5B21B6",
+      "departments": [
+        {
+          "name": "جناح الباطنية رجال 1",
+          "nameEn": "Male Internal Medicine Ward 1",
+          "icon": "bed",
+          "keywords": "جناح باطنية رجال 1 تنويم internal medicine male ward 1"
+        },
+        {
+          "name": "جناح الباطنية رجال 2",
+          "nameEn": "Male Internal Medicine Ward 2",
+          "icon": "bed",
+          "keywords": "جناح باطنية رجال 2 تنويم internal medicine male ward 2"
+        },
+        {
+          "name": "جناح الجراحة رجال 2",
+          "nameEn": "Male Surgery Ward 2",
+          "icon": "bed",
+          "keywords": "جناح جراحة رجال 2 تنويم surgery male ward 2"
+        },
+        {
+          "name": "جناح كبار الشخصيات",
+          "nameEn": "VIP Suite",
+          "icon": "star",
+          "tag": "VIP",
+          "tagEn": "VIP",
+          "tagClass": "tag-vip",
+          "keywords": "جناح كبار شخصيات vip خاصة suite"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "code": "4",
+      "label": "الطابق الرابع",
+      "labelEn": "4th Floor",
+      "title": "أجنحة النساء والولادة والجراحة",
+      "titleEn": "Obstetrics, Gynecology & Surgery Wards",
+      "subtitle": "أجنحة أمراض النساء والولادة (2–4)، وأجنحة الجراحة للنساء والرجال",
+      "subtitleEn": "OB/GYN Wards (2–4), Female Surgery Wards (1–2), and Male Surgery Ward 1",
+      "color": "#1E3A8A",
+      "departments": [
+        {
+          "name": "جناح أمراض النساء والولادة - 2",
+          "nameEn": "Obstetrics & Gynecology Ward - 2",
+          "icon": "bed",
+          "keywords": "جناح امراض نساء ولادة 2 ob gyn maternity"
+        },
+        {
+          "name": "جناح أمراض النساء والولادة - 3",
+          "nameEn": "Obstetrics & Gynecology Ward - 3",
+          "icon": "bed",
+          "keywords": "جناح امراض نساء ولادة 3 ob gyn maternity"
+        },
+        {
+          "name": "جناح أمراض النساء والولادة - 4",
+          "nameEn": "Obstetrics & Gynecology Ward - 4",
+          "icon": "bed",
+          "keywords": "جناح امراض نساء ولادة 4 ob gyn maternity"
+        },
+        {
+          "name": "جناح الجراحة نساء - 1",
+          "nameEn": "Female Surgery Ward - 1",
+          "icon": "cross",
+          "keywords": "جناح جراحة نساء 1 female surgery"
+        },
+        {
+          "name": "جناح الجراحة نساء - 2",
+          "nameEn": "Female Surgery Ward - 2",
+          "icon": "cross",
+          "keywords": "جناح جراحة نساء 2 female surgery"
+        },
+        {
+          "name": "جناح الجراحة رجال - 1",
+          "nameEn": "Male Surgery Ward - 1",
+          "icon": "cross",
+          "keywords": "جناح جراحة رجال 1 male surgery"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "code": "3",
+      "label": "الطابق الثالث",
+      "labelEn": "3rd Floor",
+      "title": "أجنحة ورعاية الأطفال",
+      "titleEn": "Pediatric Care & Wards",
+      "subtitle": "وحدة العناية المركزة للأطفال، أجنحة تنويم الأطفال (1–4)، وجناح النساء والولادة 1",
+      "subtitleEn": "Pediatric ICU (PICU), Pediatric Wards (1–4), and OB/GYN Ward 1",
+      "color": "#B45309",
+      "departments": [
+        {
+          "name": "وحدة العناية المركزة للأطفال",
+          "nameEn": "Pediatric Intensive Care Unit",
+          "icon": "pulse",
+          "tag": "PICU",
+          "tagEn": "PICU",
+          "tagClass": "tag-icu",
+          "keywords": "وحدة عناية مركزة اطفال picu pediatric icu"
+        },
+        {
+          "name": "جناح الأطفال 1",
+          "nameEn": "Pediatric Ward 1",
+          "icon": "bed",
+          "keywords": "جناح اطفال 1 تنويم pediatric children"
+        },
+        {
+          "name": "جناح الأطفال 2",
+          "nameEn": "Pediatric Ward 2",
+          "icon": "bed",
+          "keywords": "جناح اطفال 2 تنويم pediatric children"
+        },
+        {
+          "name": "جناح الأطفال 3",
+          "nameEn": "Pediatric Ward 3",
+          "icon": "bed",
+          "keywords": "جناح اطفال 3 تنويم pediatric children"
+        },
+        {
+          "name": "جناح الأطفال 4",
+          "nameEn": "Pediatric Ward 4",
+          "icon": "bed",
+          "keywords": "جناح اطفال 4 تنويم pediatric children"
+        },
+        {
+          "name": "جناح أمراض النساء والولادة 1",
+          "nameEn": "Obstetrics & Gynecology Ward 1",
+          "icon": "heart",
+          "keywords": "جناح امراض نساء ولادة 1 ob gyn maternity"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "code": "1",
+      "label": "الطابق الأول",
+      "labelEn": "1st Floor",
+      "title": "العمليات والعناية المركزة",
+      "titleEn": "Operating Theatres & Intensive Care",
+      "subtitle": "صالة العمليات، الرعاية النهارية، صالة الولادة، وحدات العناية المركزة، حديثي الولادة، والإدارة",
+      "subtitleEn": "Operating Theatres, Day Care, Delivery Suite, ICU Units, NICU, and Administration",
+      "color": "#1D4ED8",
+      "departments": [
+        {
+          "name": "صالة العمليات",
+          "nameEn": "Operating Theatres",
+          "icon": "cross",
+          "keywords": "صالة عمليات جراحة operating theatre or"
+        },
+        {
+          "name": "الرعاية النهارية",
+          "nameEn": "Day Care Unit",
+          "icon": "heart",
+          "keywords": "رعاية نهارية day care"
+        },
+        {
+          "name": "صالة الولادة",
+          "nameEn": "Delivery Suite",
+          "icon": "heart",
+          "keywords": "صالة ولادة delivery labor"
+        },
+        {
+          "name": "العناية 1",
+          "nameEn": "Intensive Care Unit 1",
+          "icon": "pulse",
+          "tag": "ICU 1",
+          "tagEn": "ICU 1",
+          "tagClass": "tag-icu",
+          "keywords": "عناية 1 مركزة icu"
+        },
+        {
+          "name": "العناية 2",
+          "nameEn": "Intensive Care Unit 2",
+          "icon": "pulse",
+          "tag": "ICU 2",
+          "tagEn": "ICU 2",
+          "tagClass": "tag-icu",
+          "keywords": "عناية 2 مركزة icu"
+        },
+        {
+          "name": "العناية 3",
+          "nameEn": "Intensive Care Unit 3",
+          "icon": "pulse",
+          "tag": "ICU 3",
+          "tagEn": "ICU 3",
+          "tagClass": "tag-icu",
+          "keywords": "عناية 3 مركزة icu"
+        },
+        {
+          "name": "الرعاية المتوسطة",
+          "nameEn": "Intermediate Care Unit",
+          "icon": "shield",
+          "keywords": "رعاية متوسطة intermediate care hdu"
+        },
+        {
+          "name": "العناية المركزة للسكتات الدماغية",
+          "nameEn": "Stroke Intensive Care Unit",
+          "icon": "pulse",
+          "tag": "ICU",
+          "tagEn": "ICU",
+          "tagClass": "tag-icu",
+          "keywords": "عناية مركزة سكتات دماغية stroke icu"
+        },
+        {
+          "name": "العناية المركزة لحديثي الولادة والخدج",
+          "nameEn": "Neonatal Intensive Care Unit",
+          "icon": "pulse",
+          "tag": "NICU",
+          "tagEn": "NICU",
+          "tagClass": "tag-icu",
+          "keywords": "عناية مركزة حديثي ولادة خدج nicu neonatal"
+        },
+        {
+          "name": "الإدارة",
+          "nameEn": "Administration",
+          "icon": "building",
+          "keywords": "ادارة administration management"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "code": "G",
+      "label": "الطابق الأرضي",
+      "labelEn": "Ground Floor",
+      "title": "الطوارئ والخدمات التشخيصية",
+      "titleEn": "Emergency & Diagnostic Services",
+      "subtitle": "التأهيل والعلاج الطبيعي، طب الكلى، العلاج الحيوي، الصيدلية، الفسيولوجيا، الأشعة، الحروق والطوارئ",
+      "subtitleEn": "Rehabilitation & Physiotherapy, Nephrology, Biotherapy, Pharmacy, Physiology, Radiology, Burns & ER",
+      "color": "#991B1B",
+      "departments": [
+        {
+          "name": "التأهيل والعلاج الطبيعي",
+          "nameEn": "Rehabilitation & Physiotherapy",
+          "icon": "users",
+          "keywords": "تاهيل علاج طبيعي physiotherapy rehab"
+        },
+        {
+          "name": "طب الكلى",
+          "nameEn": "Nephrology",
+          "icon": "pulse",
+          "keywords": "طب كلى غسيل كلوي nephrology dialysis kidney"
+        },
+        {
+          "name": "العلاج الحيوي",
+          "nameEn": "Biotherapy",
+          "icon": "atom",
+          "keywords": "علاج حيوي biotherapy"
+        },
+        {
+          "name": "الصيدلية",
+          "nameEn": "Pharmacy",
+          "icon": "flask",
+          "keywords": "صيدلية ادوية pharmacy medicine"
+        },
+        {
+          "name": "عيادة الفسيولوجيا",
+          "nameEn": "Physiology Clinic",
+          "icon": "heart",
+          "keywords": "عيادة فسيولوجيا physiology clinic"
+        },
+        {
+          "name": "الأشعة",
+          "nameEn": "Radiology",
+          "icon": "scan",
+          "keywords": "اشعة تشخيصية تصوير radiology xray mri ct"
+        },
+        {
+          "name": "الحروق",
+          "nameEn": "Burns Unit",
+          "icon": "shield",
+          "keywords": "حروق تجميل جراحة تجميل burns plastic cosmetic aesthetic unit"
+        },
+        {
+          "name": "الحوادث والطوارئ",
+          "nameEn": "Accident & Emergency",
+          "icon": "cross",
+          "emergency": true,
+          "tag": "طوارئ 24/7",
+          "tagEn": "ER 24/7",
+          "tagClass": "tag-er",
+          "keywords": "حوادث طوارئ اسعاف emergency accident er"
+        }
+      ]
+    }
+  ]
+}
