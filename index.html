@@ -862,6 +862,86 @@
       box-shadow: 0 0 0 2px var(--match-ring);
     }
 
+    /* وميض متزامن على رقم الطابق والقسم المختار عند النقر على أيقونة تخصص أو البحث */
+    @keyframes deptFlashPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 0 0 0 rgba(212, 175, 55, 0.55);
+        border-color: var(--gold);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.85), 0 0 18px 4px rgba(212, 175, 55, 0.45);
+        border-color: #F59E0B;
+        transform: scale(1.012);
+      }
+    }
+
+    @keyframes floorCodePulse {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+      }
+      50% {
+        transform: scale(1.14);
+        text-shadow: 0 0 18px rgba(255, 241, 168, 0.95), 0 0 8px rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    @keyframes floorRailGlow {
+      0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(255, 241, 168, 0);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: inset 0 0 0 3px rgba(255, 232, 130, 0.9);
+        filter: brightness(1.18);
+      }
+    }
+
+    @keyframes floorPillPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45), 0 0 0 0 rgba(212, 175, 55, 0.6);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.95), 0 0 14px 3px rgba(212, 175, 55, 0.5);
+        transform: scale(1.08);
+      }
+    }
+
+    .dept-cell.matched.pulse-highlight {
+      animation: deptFlashPulse 1.15s ease-in-out infinite;
+    }
+
+    .floor-card.has-match {
+      border-color: var(--gold) !important;
+      box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.28);
+    }
+
+    .floor-card.has-match .wayfinding-rail {
+      animation: floorRailGlow 1.15s ease-in-out infinite;
+    }
+
+    .floor-card.has-match .wayfinding-code {
+      animation: floorCodePulse 1.15s ease-in-out infinite;
+    }
+
+    .filter-pill.floor-hit-pulse {
+      background-color: var(--gold) !important;
+      border-color: #B45309 !important;
+      color: #0B1B3D !important;
+      animation: floorPillPulse 1.15s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dept-cell.matched.pulse-highlight,
+      .floor-card.has-match .wayfinding-rail,
+      .floor-card.has-match .wayfinding-code,
+      .filter-pill.floor-hit-pulse {
+        animation: none !important;
+      }
+    }
+
     .dept-main {
       display: flex;
       align-items: center;
@@ -2029,10 +2109,17 @@
         min-width: 22px !important;
       }
 
-      .dept-cell.matched {
+      .dept-cell.matched,
+      .dept-cell.matched.pulse-highlight {
         background-color: #F8FAFC !important;
         border-color: #E2E8F0 !important;
         box-shadow: none !important;
+        animation: none !important;
+      }
+
+      .floor-card.has-match .wayfinding-rail,
+      .floor-card.has-match .wayfinding-code {
+        animation: none !important;
       }
 
       .official-footer {
@@ -3799,6 +3886,12 @@
               }
               renderFilterPills();
               renderFloors();
+              if (currentCategory) {
+                const firstHit = floorsContainer.querySelector(".floor-card.has-match");
+                if (firstHit) {
+                  firstHit.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+              }
             });
           });
         }
@@ -3813,6 +3906,7 @@
 
         let visibleFloors = 0;
         let matchedDepts = 0;
+        const matchedFloorIds = new Set();
 
         floorsContainer.innerHTML = "";
 
@@ -3883,7 +3977,9 @@
 
             const classes = ["dept-cell"];
             if (dept.emergency) classes.push("emergency-cell");
-            if (isMatch) classes.push("matched");
+            if (isMatch) {
+              classes.push("matched", "pulse-highlight");
+            }
 
             const tagClass = ["tag-icu", "tag-vip", "tag-er", "tag-info"].includes(dept.tagClass)
               ? dept.tagClass
@@ -3910,10 +4006,12 @@
 
           const hasActiveConstraint = Boolean(normalizedQuery || activeSpec);
           const isActive = matchesFloorFilter && (!hasActiveConstraint || floorHasDeptMatch || (!activeSpec && floorMetaMatch));
+          const shouldPulseFloor = Boolean(isActive && hasActiveConstraint && (floorHasDeptMatch || (!activeSpec && floorMetaMatch)));
           if (isActive) visibleFloors++;
+          if (shouldPulseFloor) matchedFloorIds.add(floor.id);
 
           const card = document.createElement("article");
-          card.className = "floor-card" + (!isActive ? " dimmed" : "");
+          card.className = "floor-card" + (!isActive ? " dimmed" : "") + (shouldPulseFloor ? " has-match" : "");
           const hasEmergency = depts.some((d) => d.emergency);
           if (hasEmergency && isActive) {
             card.style.borderColor = "rgba(153, 27, 27, 0.4)";
@@ -3944,6 +4042,12 @@
           `;
 
           floorsContainer.appendChild(card);
+        });
+
+        // تفعيل الوميض المتزامن على أزرار أرقام الطوابق المطابقة في الشريط العلوي
+        filterPillsEl.querySelectorAll(".filter-pill[data-filter]").forEach((pill) => {
+          const fid = pill.dataset.filter;
+          pill.classList.toggle("floor-hit-pulse", fid !== "all" && matchedFloorIds.has(fid));
         });
 
         if (normalizedQuery || activeSpec) {
