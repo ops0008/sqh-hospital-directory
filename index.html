@@ -863,84 +863,144 @@
       box-shadow: 0 0 0 2px var(--match-ring);
     }
 
-    /* وميض متزامن على رقم الطابق والقسم المختار عند النقر على أيقونة تخصص أو البحث */
+    /* وميض متزامن واضح وعالي التباين على رقم الطابق والقسم المختار (متوافق مع الهواتف والكمبيوتر) */
     @keyframes deptFlashPulse {
       0%, 100% {
-        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 0 0 0 rgba(212, 175, 55, 0.55);
-        border-color: var(--gold);
+        background-color: #FEFCE8;
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55), 0 0 0 0 rgba(245, 158, 11, 0.45);
+        border-color: #D4AF37;
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.85), 0 0 18px 4px rgba(212, 175, 55, 0.45);
-        border-color: #F59E0B;
-        transform: scale(1.012);
+        background-color: #FEF08A;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.95), 0 0 20px 5px rgba(212, 175, 55, 0.6);
+        border-color: #B45309;
+        transform: scale(1.02);
+      }
+    }
+
+    @keyframes deptFlashPulseDark {
+      0%, 100% {
+        background-color: #2A2411;
+        box-shadow: 0 0 0 2px rgba(232, 197, 94, 0.55), 0 0 0 0 rgba(232, 197, 94, 0.45);
+        border-color: #E8C55E;
+        transform: scale(1);
+      }
+      50% {
+        background-color: #5C4612;
+        box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.95), 0 0 22px 5px rgba(232, 197, 94, 0.55);
+        border-color: #FDE047;
+        transform: scale(1.02);
       }
     }
 
     @keyframes floorCodePulse {
       0%, 100% {
         transform: scale(1);
+        color: #FFFFFF;
         text-shadow: 0 0 0 rgba(255, 255, 255, 0);
       }
       50% {
-        transform: scale(1.14);
-        text-shadow: 0 0 18px rgba(255, 241, 168, 0.95), 0 0 8px rgba(255, 255, 255, 0.9);
+        transform: scale(1.22);
+        color: #FEF08A;
+        text-shadow: 0 0 18px rgba(254, 240, 138, 1), 0 0 8px rgba(255, 255, 255, 0.95);
       }
     }
 
-    @keyframes floorRailGlow {
+    @keyframes floorRailFlashOverlay {
       0%, 100% {
-        box-shadow: inset 0 0 0 0 rgba(255, 241, 168, 0);
-        filter: brightness(1);
+        opacity: 0;
       }
       50% {
-        box-shadow: inset 0 0 0 3px rgba(255, 232, 130, 0.9);
-        filter: brightness(1.18);
+        opacity: 1;
+      }
+    }
+
+    @keyframes floorCardGlow {
+      0%, 100% {
+        border-color: #D4AF37;
+        box-shadow: 0 4px 16px -4px rgba(212, 175, 55, 0.35), 0 0 0 2px rgba(212, 175, 55, 0.35);
+      }
+      50% {
+        border-color: #F59E0B;
+        box-shadow: 0 8px 26px -4px rgba(245, 158, 11, 0.65), 0 0 0 3px rgba(250, 204, 21, 0.85);
       }
     }
 
     @keyframes floorPillPulse {
       0%, 100% {
-        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45), 0 0 0 0 rgba(212, 175, 55, 0.6);
+        background-color: #D4AF37;
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55), 0 0 0 0 rgba(245, 158, 11, 0.55);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.95), 0 0 14px 3px rgba(212, 175, 55, 0.5);
-        transform: scale(1.08);
+        background-color: #FEF08A;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.95), 0 0 16px 4px rgba(212, 175, 55, 0.65);
+        transform: scale(1.1);
       }
     }
 
     .dept-cell.matched.pulse-highlight {
-      animation: deptFlashPulse 1.15s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+      transition: none;
+      will-change: transform, background-color, box-shadow;
+      -webkit-animation: deptFlashPulse 1s ease-in-out infinite;
+      animation: deptFlashPulse 1s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .dept-cell.matched.pulse-highlight {
+      -webkit-animation: deptFlashPulseDark 1s ease-in-out infinite;
+      animation: deptFlashPulseDark 1s ease-in-out infinite;
     }
 
     .floor-card.has-match {
-      border-color: var(--gold) !important;
-      box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.28);
+      border-color: var(--gold);
+      transition: none;
+      -webkit-animation: floorCardGlow 1s ease-in-out infinite;
+      animation: floorCardGlow 1s ease-in-out infinite;
     }
 
     .floor-card.has-match .wayfinding-rail {
-      animation: floorRailGlow 1.15s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .floor-card.has-match .wayfinding-rail::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(254, 240, 138, 0.55) 0%, rgba(250, 204, 21, 0.28) 70%, rgba(254, 240, 138, 0.45) 100%);
+      box-shadow: inset 0 0 0 4px rgba(254, 240, 138, 0.95);
+      pointer-events: none;
+      will-change: opacity;
+      -webkit-animation: floorRailFlashOverlay 1s ease-in-out infinite;
+      animation: floorRailFlashOverlay 1s ease-in-out infinite;
     }
 
     .floor-card.has-match .wayfinding-code {
-      animation: floorCodePulse 1.15s ease-in-out infinite;
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+      will-change: transform, color;
+      -webkit-animation: floorCodePulse 1s ease-in-out infinite;
+      animation: floorCodePulse 1s ease-in-out infinite;
     }
 
-    .filter-pill.floor-hit-pulse {
-      background-color: var(--gold) !important;
-      border-color: #B45309 !important;
-      color: #0B1B3D !important;
-      animation: floorPillPulse 1.15s ease-in-out infinite;
+    .floor-card.has-match .wayfinding-label {
+      position: relative;
+      z-index: 1;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .dept-cell.matched.pulse-highlight,
-      .floor-card.has-match .wayfinding-rail,
-      .floor-card.has-match .wayfinding-code,
-      .filter-pill.floor-hit-pulse {
-        animation: none !important;
-      }
+    #filterPills .filter-pill.floor-hit-pulse {
+      background-color: #D4AF37;
+      border-color: #B45309;
+      color: #0B1B3D;
+      position: relative;
+      z-index: 2;
+      transition: none;
+      will-change: transform, background-color, box-shadow;
+      -webkit-animation: floorPillPulse 1s ease-in-out infinite;
+      animation: floorPillPulse 1s ease-in-out infinite;
     }
 
     .dept-main {
@@ -2118,8 +2178,14 @@
         animation: none !important;
       }
 
+      .floor-card.has-match,
       .floor-card.has-match .wayfinding-rail,
       .floor-card.has-match .wayfinding-code {
+        animation: none !important;
+      }
+
+      .floor-card.has-match .wayfinding-rail::before {
+        display: none !important;
         animation: none !important;
       }
 
@@ -3919,10 +3985,14 @@
               renderFilterPills();
               renderFloors();
               if (currentCategory) {
-                const firstHit = floorsContainer.querySelector(".floor-card.has-match");
-                if (firstHit) {
-                  firstHit.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                }
+                requestAnimationFrame(() => {
+                  const firstDeptHit = floorsContainer.querySelector(".dept-cell.matched.pulse-highlight");
+                  const firstFloorHit = floorsContainer.querySelector(".floor-card.has-match");
+                  const scrollTarget = firstDeptHit || firstFloorHit;
+                  if (scrollTarget) {
+                    scrollTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }
+                });
               }
             });
           });
@@ -4045,7 +4115,7 @@
           const card = document.createElement("article");
           card.className = "floor-card" + (!isActive ? " dimmed" : "") + (shouldPulseFloor ? " has-match" : "");
           const hasEmergency = depts.some((d) => d.emergency);
-          if (hasEmergency && isActive) {
+          if (hasEmergency && isActive && !shouldPulseFloor) {
             card.style.borderColor = "rgba(153, 27, 27, 0.4)";
           }
 
