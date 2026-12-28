@@ -2874,7 +2874,7 @@
   <!-- البيانات الافتراضية المدمجة (ثنائية اللغة: عربي + إنجليزي) -->
   <script id="directory-default-data" type="application/json">
 {
-  "bakedAt": 1766919500000,
+  "bakedAt": 1766920000000,
   "github": {
     "owner": "ops0008",
     "repo": "sqh-hospital-directory",
@@ -3003,7 +3003,7 @@
       "subtitleEn": "Rehabilitation & Physiotherapy, Nephrology, Biotherapy, Pharmacy, Physiology, Radiology, Burns & ER",
       "color": "#991B1B",
       "departments": [
-        { "name": "التأهيل والعلاج الطبيعي", "nameEn": "Rehabilitation & Physiotherapy", "icon": "users", "keywords": "تاهيل علاج طبيعي physiotherapy rehab" },
+        { "name": "التأهيل والعلاج الطبيعي", "nameEn": "Rehabilitation & Physiotherapy", "icon": "users", "keywords": "تاهيل طبي علاج طبيعي medical rehab physiotherapy rehabilitation" },
         { "name": "طب الكلى", "nameEn": "Nephrology", "icon": "pulse", "keywords": "طب كلى غسيل كلوي nephrology dialysis kidney" },
         { "name": "العلاج الحيوي", "nameEn": "Biotherapy", "icon": "atom", "keywords": "علاج حيوي biotherapy" },
         { "name": "الصيدلية", "nameEn": "Pharmacy", "icon": "flask", "keywords": "صيدلية ادوية pharmacy medicine" },
@@ -3518,8 +3518,8 @@
         },
         {
           id: "rehab",
-          label: "التأهيل الطبيعي",
-          labelEn: "Physiotherapy",
+          label: "التأهيل الطبي",
+          labelEn: "Medical Rehab",
           svg: `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 10h14M12 10v4l-3 6M12 14l3 6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
           match: (dept, norm) => ["تاهيل", "علاج طبيعي", "rehab", "physiotherapy"].some((k) => norm.includes(k))
         },

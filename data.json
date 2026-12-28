@@ -1,5 +1,5 @@
 {
-  "bakedAt": 1766919500000,
+  "bakedAt": 1766920000000,
   "github": {
     "owner": "ops0008",
     "repo": "sqh-hospital-directory",
@@ -306,7 +306,7 @@
           "name": "التأهيل والعلاج الطبيعي",
           "nameEn": "Rehabilitation & Physiotherapy",
           "icon": "users",
-          "keywords": "تاهيل علاج طبيعي physiotherapy rehab"
+          "keywords": "تاهيل طبي علاج طبيعي medical rehab physiotherapy rehabilitation"
         },
         {
           "name": "طب الكلى",
