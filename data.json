@@ -1,5 +1,5 @@
 {
-  "bakedAt": 1766855000000,
+  "bakedAt": 1766919500000,
   "github": {
     "owner": "ops0008",
     "repo": "sqh-hospital-directory",
@@ -22,6 +22,46 @@
     "pinHash": "h_b9856b7d"
   },
   "floors": [
+    {
+      "id": "6",
+      "code": "6",
+      "label": "الطابق السادس",
+      "labelEn": "6th Floor",
+      "title": "الباطنية نساء وكبار الشخصيات والإدارة",
+      "titleEn": "Female Internal Medicine, VIP & Administration",
+      "subtitle": "أجنحة الباطنية نساء (1–2)، جناح كبار الشخصيات، والإدارة",
+      "subtitleEn": "Female Internal Medicine Wards (1–2), VIP Suite, and Administration",
+      "color": "#0F766E",
+      "departments": [
+        {
+          "name": "جناح الباطنية نساء 1",
+          "nameEn": "Female Internal Medicine Ward 1",
+          "icon": "bed",
+          "keywords": "جناح باطنية نساء 1 تنويم female internal medicine ward 1"
+        },
+        {
+          "name": "جناح الباطنية نساء 2",
+          "nameEn": "Female Internal Medicine Ward 2",
+          "icon": "bed",
+          "keywords": "جناح باطنية نساء 2 تنويم female internal medicine ward 2"
+        },
+        {
+          "name": "جناح كبار الشخصيات",
+          "nameEn": "VIP Suite",
+          "icon": "star",
+          "tag": "VIP",
+          "tagEn": "VIP",
+          "tagClass": "tag-vip",
+          "keywords": "جناح كبار شخصيات vip خاصة suite"
+        },
+        {
+          "name": "الإدارة",
+          "nameEn": "Administration",
+          "icon": "building",
+          "keywords": "ادارة administration management"
+        }
+      ]
+    },
     {
       "id": "5",
       "code": "5",

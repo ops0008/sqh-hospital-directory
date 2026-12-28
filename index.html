@@ -42,6 +42,7 @@
       --floor-3: #B45309;
       --floor-4: #1E3A8A;
       --floor-5: #5B21B6;
+      --floor-6: #0F766E;
 
       --surface: #FFFFFF;
       --surface-alt: #F8FAFC;
@@ -2163,9 +2164,9 @@
       <div class="header-meta-col">
         <div class="stats-badge">
           <span class="stats-dot"></span>
-          <span id="headerFloorCount">5 طوابق</span>
+          <span id="headerFloorCount">6 طوابق</span>
           <span class="stats-sep">•</span>
-          <span id="headerDeptCount" class="stats-depts">34 قسماً ووحدة</span>
+          <span id="headerDeptCount" class="stats-depts">38 قسماً ووحدة</span>
         </div>
         <span id="headerUpdatedBadge" class="updated-badge hidden"></span>
       </div>
@@ -2873,7 +2874,7 @@
   <!-- البيانات الافتراضية المدمجة (ثنائية اللغة: عربي + إنجليزي) -->
   <script id="directory-default-data" type="application/json">
 {
-  "bakedAt": 1766855000000,
+  "bakedAt": 1766919500000,
   "github": {
     "owner": "ops0008",
     "repo": "sqh-hospital-directory",
@@ -2896,6 +2897,23 @@
     "pinHash": "h_b9856b7d"
   },
   "floors": [
+    {
+      "id": "6",
+      "code": "6",
+      "label": "الطابق السادس",
+      "labelEn": "6th Floor",
+      "title": "الباطنية نساء وكبار الشخصيات والإدارة",
+      "titleEn": "Female Internal Medicine, VIP & Administration",
+      "subtitle": "أجنحة الباطنية نساء (1–2)، جناح كبار الشخصيات، والإدارة",
+      "subtitleEn": "Female Internal Medicine Wards (1–2), VIP Suite, and Administration",
+      "color": "#0F766E",
+      "departments": [
+        { "name": "جناح الباطنية نساء 1", "nameEn": "Female Internal Medicine Ward 1", "icon": "bed", "keywords": "جناح باطنية نساء 1 تنويم female internal medicine ward 1" },
+        { "name": "جناح الباطنية نساء 2", "nameEn": "Female Internal Medicine Ward 2", "icon": "bed", "keywords": "جناح باطنية نساء 2 تنويم female internal medicine ward 2" },
+        { "name": "جناح كبار الشخصيات", "nameEn": "VIP Suite", "icon": "star", "tag": "VIP", "tagEn": "VIP", "tagClass": "tag-vip", "keywords": "جناح كبار شخصيات vip خاصة suite" },
+        { "name": "الإدارة", "nameEn": "Administration", "icon": "building", "keywords": "ادارة administration management" }
+      ]
+    },
     {
       "id": "5",
       "code": "5",
@@ -3532,6 +3550,20 @@
           labelEn: "Physiology",
           svg: `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 12h2.5l1.5-3.5 3 7 1.5-3.5H18" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
           match: (dept, norm) => ["فسيولوجي", "physiology"].some((k) => norm.includes(k))
+        },
+        {
+          id: "vip",
+          label: "كبار الشخصيات",
+          labelEn: "VIP",
+          svg: `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+          match: (dept, norm) => ["كبار الشخصيات", "كبار شخصيات", "vip"].some((k) => norm.includes(k))
+        },
+        {
+          id: "administration",
+          label: "الإدارة",
+          labelEn: "Administration",
+          svg: `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" stroke-linecap="round"/></svg>`,
+          match: (dept, norm) => ["ادار", "administration", "management"].some((k) => norm.includes(k))
         }
       ];
 
